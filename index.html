@@ -79,7 +79,7 @@
   </header>
 
   <div class="actions">
-    <a class="btn primary" href="contact.vcf" download="Amar-Zecevic.vcf">
+    <a class="btn primary" id="save" href="contact.vcf">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
       Save contact
     </a>
@@ -125,5 +125,22 @@
 
   <footer>zecevica.business@gmail.com</footer>
 </main>
+<script>
+  // Android: open the phone's own "new contact" screen, pre-filled.
+  // Everyone else (iPhone, desktop): the vCard, which Safari shows as a contact preview.
+  (function () {
+    if (!/Android/i.test(navigator.userAgent)) return;
+    var e = encodeURIComponent;
+    var fallback = new URL("contact.vcf", location.href).href;
+    document.getElementById("save").href =
+      "intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/raw_contact;" +
+      "S.name=" + e("Amar Zecevic") + ";" +
+      "S.phone=" + e("+15865653041") + ";" +
+      "S.email=" + e("zecevica.business@gmail.com") + ";" +
+      "S.company=" + e("Wayne State University") + ";" +
+      "S.job_title=" + e("Electrical & Computer Engineering") + ";" +
+      "S.browser_fallback_url=" + e(fallback) + ";end";
+  })();
+</script>
 </body>
 </html>
