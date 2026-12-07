@@ -42,8 +42,10 @@
   .btn.alt { background: var(--card); color: var(--ink); border-color: var(--ink); }
   .btn svg { width: 18px; height: 18px; flex: none; }
 
-  .hint { grid-column: 1 / -1; display: none; margin: -2px 2px 10px; padding: 10px 12px; border-radius: 10px; font-size: 13.5px;
-          background: var(--card); border: 1px dashed var(--line); color: var(--muted); text-align: center; }
+  .hint { grid-column: 1 / -1; display: none; margin: -2px 2px 8px; padding: 11px 13px; border-radius: 10px;
+          font-size: 14px; line-height: 1.4; text-align: left;
+          background: #e8f0fe; color: #0b3d91; border-left: 4px solid #1f6feb; }
+  @media (prefers-color-scheme: dark) { .hint { background: #10243f; color: #cfe0ff; } }
   .hint.show { display: block; }
   h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin: 26px 2px 10px; }
   .card {
@@ -84,9 +86,9 @@
   <div class="actions">
     <a class="btn primary" id="save" href="contact.vcf">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
-      Add to contacts
+      <span id="savelabel">Add to contacts</span>
     </a>
-    <p class="hint" id="hint">Downloading… tap <b>Open</b> at the bottom of your screen to add me to Contacts.</p>
+    <p class="hint" id="hint">Your phone is downloading my contact card. Tap <b>Open</b> in the notice at the bottom of the screen, then <b>Save</b>.</p>
     <a class="btn primary alt" href="Amar_Zecevic_Resume.pdf" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
       Download resume (PDF)
@@ -130,11 +132,12 @@
   <footer>zecevica.business@gmail.com</footer>
 </main>
 <script>
-  // Android browsers can't open the Contacts app from a web page; the contact card downloads instead.
-  // Show a one-line hint so the visitor knows to tap "Open".
+  // Android browsers can't open Contacts from a web page, so the contact card downloads.
+  // After the tap, the button label and a short note tell the visitor what to do next.
   if (/Android/i.test(navigator.userAgent)) {
     document.getElementById("save").addEventListener("click", function () {
       document.getElementById("hint").classList.add("show");
+      document.getElementById("savelabel").textContent = "Now tap \u201cOpen\u201d at the bottom";
     });
   }
 </script>
