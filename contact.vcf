@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Zecevic;Amar;;;
+FN:Amar Zecevic
+TITLE:Electrical & Computer Engineering | Applied ML & Computer Vision
+ORG:Wayne State University
+EMAIL;TYPE=INTERNET,PREF:zecevica.business@gmail.com
+TEL;TYPE=CELL:+1-586-565-3041
+ADR;TYPE=HOME:;;;Sterling Heights;MI;;USA
+URL;TYPE=Website:https://speedytechus-design.github.io/
+URL;TYPE=LinkedIn:https://linkedin.com/in/amar-zecevic-47583431b
+URL;TYPE=GitHub:https://github.com/speedytechus-design
+END:VCARD
